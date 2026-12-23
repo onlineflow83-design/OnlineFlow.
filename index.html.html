@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Flow | Audio & Accessories</title>
+  <meta name="description" content="Shop earbuds, headsets, neckbands and mobile accessories at Online Flow." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#101b35; --blue:#315cf5; --cyan:#39c6e8; }
+    * { box-sizing:border-box; }
+    body { font-family:'DM Sans',sans-serif; color:var(--ink); background:#f6f8fc; }
+    .brand-font { font-family:'Manrope',sans-serif; }
+    .glass { background:rgba(255,255,255,.82); backdrop-filter:blur(14px); }
+    .hero-bg { background: radial-gradient(circle at 82% 20%,rgba(57,198,232,.28),transparent 28%), radial-gradient(circle at 8% 85%,rgba(49,92,245,.22),transparent 32%), linear-gradient(125deg,#0c1732,#152d62 58%,#174c80); }
+    .product-card { transition:transform .22s ease,box-shadow .22s ease; }
+    .product-card:hover { transform:translateY(-5px); box-shadow:0 18px 45px rgba(25,45,90,.11); }
+    .btn-primary { background:linear-gradient(110deg,#315cf5,#258bdc); }
+    .btn-primary:hover { filter:brightness(1.06); }
+    .modal-backdrop { background:rgba(8,18,40,.58); backdrop-filter:blur(5px); }
+    .field { width:100%; border:1px solid #dce3ef; border-radius:12px; padding:11px 13px; outline:none; background:white; }
+    .field:focus { border-color:#6484ff; box-shadow:0 0 0 3px rgba(49,92,245,.1); }
+    .pill { border:1px solid #dfe6f2; border-radius:999px; padding:8px 15px; font-size:13px; font-weight:700; white-space:nowrap; }
+    .pill.active { color:white; border-color:#315cf5; background:#315cf5; }
+    .admin-tab.active { background:#eaf0ff; color:#315cf5; }
+    .hide-scroll::-webkit-scrollbar { display:none; }
+    @media (max-width:640px) { .hero-title { font-size:2.65rem; line-height:1.08; } }
+  </style>
+</head>
+<body>
+  <div class="bg-[#0b1530] text-white text-xs sm:text-sm py-2 px-4 text-center">
+    Islandwide delivery available <span class="mx-2 text-sky-300">•</span> Easy ordering with Online Flow
+  </div>
+  <header class="sticky top-0 z-30 glass border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl btn-primary flex items-center justify-center text-white shadow-lg shadow-blue-500/20"><i data-lucide="audio-lines"></i></div>
+        <div><div class="brand-font font-extrabold tracking-tight text-lg leading-5">ONLINE <span class="text-blue-600">FLOW</span></div><div class="text-[10px] text-slate-500 tracking-[.22em] font-bold">AUDIO & ACCESSORIES</div></div>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+        <a href="#home" class="hover:text-blue-600">Home</a><a href="#shop" class="hover:text-blue-600">Shop</a><a href="#why" class="hover:text-blue-600">Why Online Flow</a><a href="#contact" class="hover:text-blue-600">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button onclick="openAdmin()" class="hidden sm:flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100"><i data-lucide="layout-dashboard" class="w-4 h-4"></i> Admin</button>
+        <button onclick="openCart()" class="relative rounded-xl bg-slate-900 text-white px-3.5 py-2.5 flex items-center gap-2 text-sm font-bold"><i data-lucide="shopping-bag" class="w-4 h-4"></i><span class="hidden sm:inline">Cart</span><span id="cartCount" class="min-w-5 h-5 px-1 rounded-full bg-cyan-400 text-slate-950 text-xs grid place-items-center">0</span></button>
+        <button class="md:hidden p-2" onclick="document.getElementById('mobileNav').classList.toggle('hidden')"><i data-lucide="menu"></i></button>
+      </div>
+    </div>
+    <div id="mobileNav" class="hidden md:hidden px-5 pb-4 text-sm font-semibold space-y-3"><a class="block" href="#home">Home</a><a class="block" href="#shop">Shop</a><a class="block" href="#why">Why Online Flow</a><a class="block" href="#contact">Contact</a><button onclick="openAdmin()" class="text-blue-600">Admin dashboard</button></div>
+  </header>
+
+  <main>
+    <section id="home" class="hero-bg text-white overflow-hidden">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 py-16 sm:py-24 grid lg:grid-cols-[1.08fr_.92fr] gap-10 items-center">
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold text-cyan-200 mb-6"><span class="w-2 h-2 rounded-full bg-cyan-300"></span> YOUR SOUND. YOUR STYLE.</div>
+          <h1 class="brand-font hero-title text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.04]">Upgrade your<br><span class="text-cyan-300">everyday</span> sound.</h1>
+          <p class="mt-6 max-w-lg text-slate-300 text-base sm:text-lg leading-7">Discover earbuds, headsets, neckbands and everyday audio essentials — all in one place.</p>
+          <div class="mt-8 flex flex-wrap gap-3"><a href="#shop" class="btn-primary rounded-xl px-6 py-3.5 font-extrabold text-sm shadow-xl shadow-blue-900/40 flex items-center gap-2">Explore products <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a><a href="#contact" class="rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 font-bold text-sm hover:bg-white/15">Contact us</a></div>
+          <div class="mt-12 flex gap-8 text-sm"><div><div class="font-extrabold text-2xl">100%</div><div class="text-slate-400 text-xs mt-1">Easy ordering</div></div><div><div class="font-extrabold text-2xl">Islandwide</div><div class="text-slate-400 text-xs mt-1">Delivery service</div></div><div><div class="font-extrabold text-2xl">Online</div><div class="text-slate-400 text-xs mt-1">Customer support</div></div></div>
+        </div>
+        <div class="relative min-h-[300px] sm:min-h-[420px] flex items-center justify-center">
+          <div class="absolute w-72 h-72 sm:w-[410px] sm:h-[410px] rounded-full border border-white/10"></div><div class="absolute w-56 h-56 sm:w-[320px] sm:h-[320px] rounded-full border border-white/10"></div>
+          <div class="relative w-full max-w-md aspect-square rounded-[2.5rem] border border-white/15 bg-gradient-to-br from-white/15 to-white/5 shadow-2xl flex items-center justify-center rotate-2">
+            <div class="absolute top-7 left-7 rounded-2xl bg-white/10 border border-white/15 p-3"><i data-lucide="bluetooth" class="w-6 h-6 text-cyan-300"></i></div>
+            <div class="absolute right-7 bottom-8 rounded-2xl bg-cyan-300 text-slate-950 px-4 py-3 shadow-xl -rotate-6"><div class="text-[10px] font-extrabold tracking-widest">ONLINE FLOW</div><div class="font-extrabold text-lg">Feel the beat.</div></div>
+            <div class="text-center"><div class="mx-auto w-40 h-40 sm:w-52 sm:h-52 rounded-[2.6rem] bg-gradient-to-br from-slate-100 to-slate-300 shadow-2xl flex items-center justify-center -rotate-2"><i data-lucide="headphones" class="w-24 h-24 sm:w-32 sm:h-32 text-slate-800"></i></div><div class="mt-7 text-white/80 font-bold tracking-[.25em] text-xs">AUDIO THAT MOVES YOU</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-5 sm:px-6 py-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-white rounded-2xl p-4 border border-slate-100 flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 grid place-items-center"><i data-lucide="truck"></i></div><div><div class="font-extrabold text-sm">Islandwide</div><div class="text-xs text-slate-500">Delivery available</div></div></div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-100 flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 grid place-items-center"><i data-lucide="headphones"></i></div><div><div class="font-extrabold text-sm">Audio range</div><div class="text-xs text-slate-500">For every day</div></div></div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-100 flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-violet-50 text-violet-600 grid place-items-center"><i data-lucide="message-circle"></i></div><div><div class="font-extrabold text-sm">Quick support</div><div class="text-xs text-slate-500">WhatsApp orders</div></div></div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-100 flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 grid place-items-center"><i data-lucide="shopping-bag"></i></div><div><div class="font-extrabold text-sm">Simple checkout</div><div class="text-xs text-slate-500">Choose your items</div></div></div>
+      </div>
+    </section>
+
+    <section id="shop" class="max-w-7xl mx-auto px-5 sm:px-6 py-12 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-7"><div><div class="text-blue-600 text-xs font-extrabold tracking-[.2em]">FIND YOUR FAVOURITE</div><h2 class="brand-font text-3xl sm:text-4xl font-extrabold mt-2">Shop our collection</h2><p class="text-slate-500 mt-2">Choose your products and add them to your cart.</p></div><div class="relative w-full sm:w-72"><i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-3.5"></i><input id="searchInput" class="field pl-10" placeholder="Search products..." oninput="renderProducts()"></div></div>
+      <div id="categoryFilters" class="flex gap-2 overflow-x-auto hide-scroll pb-2 mb-6"></div>
+      <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+      <div id="emptyProducts" class="hidden text-center py-16 text-slate-500">No products found. Try another search.</div>
+    </section>
+
+    <section id="why" class="bg-white border-y border-slate-100">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 py-14 grid md:grid-cols-3 gap-8">
+        <div><div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 grid place-items-center"><i data-lucide="badge-check"></i></div><h3 class="font-extrabold text-lg mt-4">Simple shopping</h3><p class="text-sm text-slate-500 mt-2 leading-6">Browse products, compare prices and add everything you need to one cart.</p></div>
+        <div><div class="w-11 h-11 rounded-xl bg-cyan-50 text-cyan-600 grid place-items-center"><i data-lucide="package-check"></i></div><h3 class="font-extrabold text-lg mt-4">Delivery details upfront</h3><p class="text-sm text-slate-500 mt-2 leading-6">See product prices and delivery charges before confirming your order.</p></div>
+        <div><div class="w-11 h-11 rounded-xl bg-violet-50 text-violet-600 grid place-items-center"><i data-lucide="messages-square"></i></div><h3 class="font-extrabold text-lg mt-4">Order through WhatsApp</h3><p class="text-sm text-slate-500 mt-2 leading-6">Send your order details directly to Online Flow for confirmation.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer id="contact" class="bg-[#0b1530] text-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 py-12 flex flex-col md:flex-row justify-between gap-8"><div><div class="brand-font font-extrabold text-2xl">ONLINE <span class="text-cyan-300">FLOW</span></div><p class="text-slate-400 text-sm mt-3 max-w-sm">Your destination for earbuds, headsets, neckbands and mobile accessories.</p></div><div><div class="font-extrabold mb-3">Get in touch</div><a class="text-slate-300 hover:text-cyan-300 text-sm flex gap-2 items-center" href="https://wa.me/94757694827" target="_blank"><i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp: 075 769 4827</a><div class="text-slate-500 text-xs mt-5">© <span id="year"></span> Online Flow. All rights reserved.</div></div></div>
+  </footer>
+
+  <!-- Cart modal -->
+  <div id="cartModal" class="hidden fixed inset-0 z-50 modal-backdrop p-3 sm:p-6 items-center justify-center" onclick="if(event.target===this)closeCart()">
+    <div class="bg-white w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl shadow-2xl">
+      <div class="p-5 sm:p-6 border-b flex justify-between items-center"><div><div class="text-xs text-blue-600 font-extrabold tracking-widest">YOUR SELECTION</div><h3 class="text-2xl font-extrabold mt-1">Shopping cart</h3></div><button onclick="closeCart()" class="p-2 rounded-xl hover:bg-slate-100"><i data-lucide="x"></i></button></div>
+      <div id="cartItems" class="p-5 sm:p-6 space-y-3"></div>
+      <div class="border-t p-5 sm:p-6">
+        <div class="flex justify-between text-sm text-slate-500"><span>Subtotal</span><b id="cartSubtotal" class="text-slate-800">Rs. 0</b></div>
+        <div class="flex justify-between text-sm text-slate-500 mt-2"><span>Delivery</span><b id="cartDelivery" class="text-slate-800">Rs. 0</b></div>
+        <div class="flex justify-between text-lg font-extrabold mt-3 pt-3 border-t"><span>Total</span><span id="cartTotal" class="text-blue-600">Rs. 0</span></div>
+        <button onclick="showCheckout()" class="btn-primary w-full text-white rounded-xl py-3.5 font-extrabold mt-5">Continue to checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout modal -->
+  <div id="checkoutModal" class="hidden fixed inset-0 z-[60] modal-backdrop p-3 sm:p-6 items-center justify-center" onclick="if(event.target===this)closeCheckout()">
+    <div class="bg-white w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-3xl shadow-2xl p-5 sm:p-7">
+      <div class="flex justify-between items-center"><div><div class="text-xs text-blue-600 font-extrabold tracking-widest">ALMOST THERE</div><h3 class="text-2xl font-extrabold mt-1">Delivery details</h3></div><button onclick="closeCheckout()" class="p-2 rounded-xl hover:bg-slate-100"><i data-lucide="x"></i></button></div>
+      <form id="checkoutForm" class="space-y-3 mt-6">
+        <label class="block text-sm font-bold">Full name<input required name="name" class="field mt-1.5" placeholder="Your name"></label>
+        <label class="block text-sm font-bold">Phone number<input required name="phone" type="tel" class="field mt-1.5" placeholder="07X XXX XXXX"></label>
+        <label class="block text-sm font-bold">Delivery address<textarea required name="address" class="field mt-1.5" rows="3" placeholder="House number, street, town"></textarea></label>
+        <label class="block text-sm font-bold">Additional note <span class="font-normal text-slate-400">(optional)</span><input name="note" class="field mt-1.5" placeholder="Colour / special instructions"></label>
+        <div class="bg-blue-50 rounded-xl p-4 text-sm"><div class="flex justify-between"><span>Order total</span><b id="checkoutTotal"></b></div><p class="text-xs text-slate-500 mt-1">Your order will be sent to Online Flow on WhatsApp for confirmation.</p></div>
+        <button class="btn-primary w-full rounded-xl py-3.5 text-white font-extrabold" type="submit">Place order on WhatsApp <i data-lucide="arrow-up-right" class="inline w-4 h-4"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin modal -->
+  <div id="adminModal" class="hidden fixed inset-0 z-[70] modal-backdrop p-2 sm:p-5 items-center justify-center" onclick="if(event.target===this)closeAdmin()">
+    <div class="bg-[#f6f8fc] w-full max-w-6xl h-[94vh] overflow-hidden rounded-3xl shadow-2xl flex flex-col">
+      <div class="bg-white px-4 sm:px-6 py-4 border-b flex justify-between items-center"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl btn-primary text-white grid place-items-center"><i data-lucide="layout-dashboard"></i></div><div><h3 class="font-extrabold text-lg">Online Flow Admin</h3><p class="text-xs text-slate-500">Manage your store</p></div></div><button onclick="closeAdmin()" class="p-2 rounded-xl hover:bg-slate-100"><i data-lucide="x"></i></button></div>
+      <div class="flex flex-1 min-h-0">
+        <aside class="w-14 sm:w-48 bg-white border-r p-2 sm:p-3 space-y-1">
+          <button onclick="adminPage('overview')" class="admin-tab active w-full rounded-xl p-3 text-left text-sm font-bold flex gap-2 items-center"><i data-lucide="chart-no-axes-combined" class="w-4 h-4"></i><span class="hidden sm:inline">Overview</span></button>
+          <button onclick="adminPage('products')" class="admin-tab w-full rounded-xl p-3 text-left text-sm font-bold flex gap-2 items-center"><i data-lucide="package" class="w-4 h-4"></i><span class="hidden sm:inline">Products</span></button>
+          <button onclick="adminPage('orders')" class="admin-tab w-full rounded-xl p-3 text-left text-sm font-bold flex gap-2 items-center"><i data-lucide="clipboard-list" class="w-4 h-4"></i><span class="hidden sm:inline">Orders</span></button>
+          <button onclick="adminPage('settings')" class="admin-tab w-full rounded-xl p-3 text-left text-sm font-bold flex gap-2 items-center"><i data-lucide="settings" class="w-4 h-4"></i><span class="hidden sm:inline">Store settings</span></button>
+        </aside>
+        <div id="adminContent" class="flex-1 overflow-y-auto p-4 sm:p-6"></div>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] bg-slate-900 text-white px-5 py-3 rounded-xl text-sm font-bold shadow-xl hidden"></div>
+
+<script>
+const defaultProducts = [
+ {id:1,name:"AirPods Wireless Earbuds",category:"Earbuds",price:900,delivery:350,description:"Wireless earbuds for everyday listening. Compact and convenient.",image:"",stock:20,featured:true},
+ {id:2,name:"Premium AirPods",category:"Earbuds",price:2100,delivery:350,description:"A premium-style wireless audio experience.",image:"",stock:12,featured:true},
+ {id:3,name:"JBL Style Handsfree",category:"Handsfree",price:690,delivery:300,description:"Wired handsfree with a comfortable in-ear fit.",image:"",stock:30,featured:true},
+ {id:4,name:"Bluetooth Headset",category:"Headsets",price:1300,delivery:350,description:"Comfortable headset for music and calls.",image:"",stock:15,featured:true},
+ {id:5,name:"Wireless Neckband",category:"Neckbands",price:1450,delivery:350,description:"Flexible neckband design for daily use.",image:"",stock:10,featured:false},
+ {id:6,name:"Power Bank",category:"Power Banks",price:2200,delivery:400,description:"Portable charging for your everyday devices.",image:"",stock:8,featured:false}
+];
+let products = JSON.parse(localStorage.getItem("of_products")||"null") || defaultProducts;
+let cart = JSON.parse(localStorage.getItem("of_cart")||"{}");
+let orders = JSON.parse(localStorage.getItem("of_orders")||"[]");
+let visits = Number(localStorage.getItem("of_visits")||0);
+let activeCategory = "All";
+let storeSettings = JSON.parse(localStorage.getItem("of_settings")||'{"storeName":"Online Flow","whatsapp":"94757694827","defaultDelivery":350}');
+function save(){localStorage.setItem("of_products",JSON.stringify(products));localStorage.setItem("of_cart",JSON.stringify(cart));localStorage.setItem("of_orders",JSON.stringify(orders));localStorage.setItem("of_settings",JSON.stringify(storeSettings));}
+function money(n){return "Rs. "+Number(n||0).toLocaleString("en-LK");}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.remove("hidden");setTimeout(()=>t.classList.add("hidden"),2400);}
+function iconRefresh(){if(window.lucide)lucide.createIcons();}
+function productVisual(p){return p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" class="w-full h-full object-cover" onerror="this.style.display='none'">`:`<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#eaf0ff] via-[#e7faff] to-[#dce6ff] text-blue-600"><i data-lucide="${p.category==='Headsets'?'headphones':p.category==='Neckbands'?'bluetooth':p.category==='Power Banks'?'battery-charging':'earbuds'}" class="w-16 h-16 sm:w-20 sm:h-20"></i></div>`;}
+function renderFilters(){const cats=["All",...new Set(products.map(p=>p.category))];document.getElementById("categoryFilters").innerHTML=cats.map(c=>`<button class="pill ${activeCategory===c?'active':''}" onclick="activeCategory='${esc(c)}';renderFilters();renderProducts()">${esc(c)}</button>`).join("");}
+function renderProducts(){
+ const q=(document.getElementById("searchInput")?.value||"").toLowerCase();
+ const list=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(`${p.name} ${p.description} ${p.category}`).toLowerCase().includes(q));
+ document.getElementById("productGrid").innerHTML=list.map(p=>`<article class="product-card bg-white rounded-2xl border border-slate-100 overflow-hidden">
+  <div class="relative h-36 sm:h-48 overflow-hidden">${productVisual(p)}<span class="absolute top-3 left-3 bg-white/90 text-slate-700 rounded-full px-2.5 py-1 text-[10px] font-extrabold">${esc(p.category)}</span>${p.stock<=0?'<span class="absolute inset-0 bg-white/65 grid place-items-center font-extrabold text-slate-700">OUT OF STOCK</span>':''}</div>
+  <div class="p-3.5 sm:p-4"><h3 class="font-extrabold text-sm sm:text-base leading-5 min-h-10">${esc(p.name)}</h3><p class="text-xs text-slate-500 mt-1.5 line-clamp-2 min-h-8">${esc(p.description)}</p><div class="mt-3 flex items-end justify-between gap-2"><div><div class="font-extrabold text-blue-600 text-lg">${money(p.price)}</div><div class="text-[10px] text-slate-400">Delivery from ${money(p.delivery)}</div></div><button ${p.stock<=0?'disabled':''} onclick="addToCart(${p.id})" class="btn-primary text-white rounded-xl p-2.5 disabled:opacity-40"><i data-lucide="plus" class="w-4 h-4"></i></button></div></div></article>`).join("");
+ document.getElementById("emptyProducts").classList.toggle("hidden",list.length!==0);iconRefresh();
+}
+function addToCart(id){cart[id]=(cart[id]||0)+1;save();updateCartCount();toast("Added to your cart");}
+function updateCartCount(){document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0);}
+function totals(){let sub=0,delivery=0;Object.entries(cart).forEach(([id,qty])=>{let p=products.find(x=>x.id==id);if(p){sub+=p.price*qty;delivery=Math.max(delivery,p.delivery||0);}});return {sub,delivery,total:sub+(sub?delivery:0)};}
+function openCart(){renderCart();show("cartModal");}
+function closeCart(){hide("cartModal");}
+function renderCart(){
+ const entries=Object.entries(cart).filter(([id,q])=>q>0&&products.some(p=>p.id==id));
+ document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return `<div class="flex gap-3 items-center border border-slate-100 rounded-2xl p-3"><div class="w-16 h-16 rounded-xl overflow-hidden shrink-0">${productVisual(p)}</div><div class="flex-1 min-w-0"><div class="font-extrabold text-sm">${esc(p.name)}</div><div class="text-xs text-slate-500">${money(p.price)} each</div><div class="font-extrabold text-blue-600 text-sm mt-1">${money(p.price*q)}</div></div><div class="flex items-center gap-2"><button onclick="changeQty(${id},-1)" class="w-7 h-7 rounded-lg bg-slate-100 font-bold">−</button><b class="text-sm">${q}</b><button onclick="changeQty(${id},1)" class="w-7 h-7 rounded-lg bg-slate-100 font-bold">+</button></div></div>`}).join(""):'<div class="text-center py-10 text-slate-500"><i data-lucide="shopping-bag" class="mx-auto w-10 h-10 mb-3"></i>Your cart is empty. Add a product to get started.</div>';
+ const t=totals();document.getElementById("cartSubtotal").textContent=money(t.sub);document.getElementById("cartDelivery").textContent=money(t.delivery);document.getElementById("cartTotal").textContent=money(t.total);iconRefresh();
+}
+function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();updateCartCount();renderCart();}
+function show(id){const e=document.getElementById(id);e.classList.remove("hidden");e.classList.add("flex");}
+function hide(id){const e=document.getElementById(id);e.classList.add("hidden");e.classList.remove("flex");}
+function showCheckout(){if(!Object.keys(cart).length){toast("Your cart is empty");return;}document.getElementById("checkoutTotal").textContent=money(totals().total);show("checkoutModal");}
+function closeCheckout(){hide("checkoutModal");}
+document.getElementById("checkoutForm").addEventListener("submit",e=>{
+ e.preventDefault();const f=new FormData(e.target),t=totals(),items=Object.entries(cart).map(([id,q])=>{const p=products.find(x=>x.id==id);return p?{id:p.id,name:p.name,price:p.price,qty:q}:null}).filter(Boolean);
+ const order={id:Date.now(),date:new Date().toISOString(),name:f.get("name"),phone:f.get("phone"),address:f.get("address"),note:f.get("note"),items,subtotal:t.sub,delivery:t.delivery,total:t.total,status:"Pending"};
+ orders.unshift(order);save();
+ let msg=`ONLINE FLOW ORDER%0AOrder: OF-${order.id.toString().slice(-6)}%0AName: ${encodeURIComponent(order.name)}%0APhone: ${encodeURIComponent(order.phone)}%0AAddress: ${encodeURIComponent(order.address)}%0A%0A`;
+ items.forEach(i=>msg+=`${encodeURIComponent(i.name)} x ${i.qty} = ${encodeURIComponent(money(i.price*i.qty))}%0A`);
+ msg+=`%0ASubtotal: ${encodeURIComponent(money(t.sub))}%0ADelivery: ${encodeURIComponent(money(t.delivery))}%0ATOTAL: ${encodeURIComponent(money(t.total))}%0ANote: ${encodeURIComponent(order.note||"-")}`;
+ cart={};save();updateCartCount();closeCheckout();closeCart();e.target.reset();adminPage("overview");
+ window.open(`https://wa.me/${storeSettings.whatsapp}?text=${msg}`,"_blank");toast("Order saved. Complete it in WhatsApp.");
+});
+function openAdmin(){adminPage("overview");show("adminModal");}
+function closeAdmin(){hide("adminModal");}
+function adminPage(page){
+ document.querySelectorAll(".admin-tab").forEach(b=>b.classList.remove("active"));
+ const idx={overview:0,products:1,orders:2,settings:3}[page];document.querySelectorAll(".admin-tab")[idx]?.classList.add("active");
+ const root=document.getElementById("adminContent");
+ if(page==="overview"){
+  const revenue=orders.filter(o=>o.status==="Completed").reduce((a,o)=>a+o.total,0);
+  root.innerHTML=`<div class="flex justify-between items-center mb-6"><div><h2 class="text-2xl font-extrabold">Store overview</h2><p class="text-sm text-slate-500">A quick look at your store activity on this browser.</p></div><span class="text-xs bg-amber-50 text-amber-700 px-3 py-2 rounded-full font-bold">Local demo data</span></div>
+  <div class="grid grid-cols-2 xl:grid-cols-4 gap-3"><div class="bg-white rounded-2xl p-4 border"><div class="text-xs text-slate-500">Website visits</div><div class="text-3xl font-extrabold mt-2">${visits}</div></div><div class="bg-white rounded-2xl p-4 border"><div class="text-xs text-slate-500">Orders received</div><div class="text-3xl font-extrabold mt-2">${orders.length}</div></div><div class="bg-white rounded-2xl p-4 border"><div class="text-xs text-slate-500">Customers ordered</div><div class="text-3xl font-extrabold mt-2">${new Set(orders.map(o=>o.phone)).size}</div></div><div class="bg-white rounded-2xl p-4 border"><div class="text-xs text-slate-500">Completed sales</div><div class="text-xl sm:text-2xl font-extrabold mt-2">${money(revenue)}</div></div></div>
+  <div class="bg-white rounded-2xl border p-4 mt-5"><div class="flex justify-between items-center"><h3 class="font-extrabold">Recent orders</h3><button onclick="adminPage('orders')" class="text-blue-600 text-xs font-bold">View all</button></div>${orders.length?orders.slice(0,5).map(orderRow).join(""):'<p class="text-sm text-slate-400 py-8 text-center">No orders yet.</p>'}</div>
+  <div class="bg-blue-50 border border-blue-100 rounded-2xl p-4 mt-5 text-sm text-blue-900"><b>Important:</b> visit counts and order records currently live only in this browser. For real public visitor analytics, multi-device admin access and secure order storage, connect a backend/database before launching.</div>`;
+ } else if(page==="products"){
+  root.innerHTML=`<div class="flex flex-wrap justify-between items-center gap-3 mb-5"><div><h2 class="text-2xl font-extrabold">Products</h2><p class="text-sm text-slate-500">Add, update or remove items from your shop.</p></div><button onclick="productForm()" class="btn-primary text-white rounded-xl px-4 py-3 text-sm font-extrabold">+ Add product</button></div><div class="bg-white rounded-2xl border overflow-x-auto"><table class="w-full text-left text-sm min-w-[620px]"><thead class="bg-slate-50 text-slate-500 text-xs"><tr><th class="p-3">Product</th><th class="p-3">Category</th><th class="p-3">Price</th><th class="p-3">Delivery</th><th class="p-3">Stock</th><th class="p-3">Actions</th></tr></thead><tbody>${products.map(p=>`<tr class="border-t"><td class="p-3 font-bold">${esc(p.name)}</td><td class="p-3">${esc(p.category)}</td><td class="p-3">${money(p.price)}</td><td class="p-3">${money(p.delivery)}</td><td class="p-3">${p.stock}</td><td class="p-3"><button onclick="productForm(${p.id})" class="text-blue-600 font-bold mr-3">Edit</button><button onclick="deleteProduct(${p.id})" class="text-rose-600 font-bold">Delete</button></td></tr>`).join("")}</tbody></table></div><div id="productEditor" class="mt-5"></div>`;
+ } else if(page==="orders"){
+  root.innerHTML=`<div class="mb-5"><h2 class="text-2xl font-extrabold">Orders</h2><p class="text-sm text-slate-500">Review orders and update their status.</p></div><div class="space-y-3">${orders.length?orders.map(orderRow).join(""):'<div class="bg-white rounded-2xl border p-10 text-center text-slate-400">No orders have been received yet.</div>'}</div>`;
+ } else {
+  root.innerHTML=`<div class="mb-5"><h2 class="text-2xl font-extrabold">Store settings</h2><p class="text-sm text-slate-500">Update your public store details.</p></div><form onsubmit="saveSettings(event)" class="bg-white rounded-2xl border p-5 max-w-xl space-y-4"><label class="block text-sm font-bold">Store name<input class="field mt-1.5" name="storeName" value="${esc(storeSettings.storeName)}"></label><label class="block text-sm font-bold">WhatsApp number (country code, no +)<input class="field mt-1.5" name="whatsapp" value="${esc(storeSettings.whatsapp)}"></label><label class="block text-sm font-bold">Default delivery charge (Rs.)<input class="field mt-1.5" type="number" min="0" name="defaultDelivery" value="${storeSettings.defaultDelivery}"></label><button class="btn-primary text-white rounded-xl px-5 py-3 font-extrabold">Save settings</button></form><div class="bg-amber-50 border border-amber-100 text-amber-900 text-sm rounded-2xl p-4 mt-5 max-w-xl"><b>Before launch:</b> This starter website has no secure admin login or server database. Do not use it to store sensitive customer data until a backend and access controls are added.</div>`;
+ }
+ iconRefresh();
+}
+function orderRow(o){return `<div class="bg-white border rounded-2xl p-4"><div class="flex flex-wrap justify-between gap-2"><div><div class="font-extrabold">Order OF-${o.id.toString().slice(-6)} · ${esc(o.name)}</div><div class="text-xs text-slate-500 mt-1">${esc(o.phone)} · ${new Date(o.date).toLocaleString()}</div></div><div class="font-extrabold text-blue-600">${money(o.total)}</div></div><div class="text-xs text-slate-500 mt-3">${o.items.map(i=>`${esc(i.name)} × ${i.qty}`).join(" · ")}</div><div class="flex flex-wrap justify-between items-center gap-2 mt-3"><span class="text-xs font-bold px-2.5 py-1 rounded-full ${o.status==='Completed'?'bg-emerald-50 text-emerald-700':o.status==='Cancelled'?'bg-rose-50 text-rose-700':'bg-amber-50 text-amber-700'}">${o.status}</span><select class="field !w-auto !py-1.5 text-xs" onchange="setOrderStatus(${o.id},this.value)"><option ${o.status==='Pending'?'selected':''}>Pending</option><option ${o.status==='Completed'?'selected':''}>Completed</option><option ${o.status==='Cancelled'?'selected':''}>Cancelled</option></select></div></div>`;}
+function setOrderStatus(id,status){let o=orders.find(x=>x.id===id);if(o){o.status=status;save();adminPage("orders");}}
+function productForm(id){
+ const p=products.find(x=>x.id===id)||{name:"",category:"Earbuds",price:0,delivery:storeSettings.defaultDelivery,description:"",image:"",stock:1};
+ document.getElementById("productEditor").innerHTML=`<div class="bg-white rounded-2xl border p-5"><div class="font-extrabold text-lg mb-4">${id?'Edit product':'Add new product'}</div><form onsubmit="saveProduct(event,${id||'null'})" class="grid sm:grid-cols-2 gap-3"><label class="text-sm font-bold">Product name<input required name="name" class="field mt-1" value="${esc(p.name)}"></label><label class="text-sm font-bold">Category<input required name="category" class="field mt-1" list="cats" value="${esc(p.category)}"><datalist id="cats"><option>Earbuds</option><option>Headsets</option><option>Neckbands</option><option>Handsfree</option><option>Power Banks</option></datalist></label><label class="text-sm font-bold">Selling price (Rs.)<input required type="number" min="0" name="price" class="field mt-1" value="${p.price}"></label><label class="text-sm font-bold">Delivery charge (Rs.)<input required type="number" min="0" name="delivery" class="field mt-1" value="${p.delivery}"></label><label class="text-sm font-bold">Stock quantity<input required type="number" min="0" name="stock" class="field mt-1" value="${p.stock}"></label><label class="text-sm font-bold">Product image URL <span class="font-normal text-slate-400">(optional)</span><input name="image" class="field mt-1" value="${esc(p.image)}" placeholder="https://..."></label><label class="text-sm font-bold sm:col-span-2">Description<textarea name="description" class="field mt-1" rows="2">${esc(p.description)}</textarea></label><div class="sm:col-span-2 flex gap-2"><button class="btn-primary text-white rounded-xl px-5 py-3 font-extrabold">Save product</button><button type="button" onclick="document.getElementById('productEditor').innerHTML=''" class="bg-slate-100 rounded-xl px-5 py-3 font-bold">Cancel</button></div></form></div>`;
+}
+function saveProduct(e,id){e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.price=Number(d.price);d.delivery=Number(d.delivery);d.stock=Number(d.stock);if(id){Object.assign(products.find(p=>p.id===id),d);}else{products.unshift({id:Date.now(),...d});}save();adminPage("products");toast("Product saved");}
+function deleteProduct(id){if(!confirm("Delete this product?"))return;products=products.filter(p=>p.id!==id);delete cart[id];save();adminPage("products");updateCartCount();toast("Product deleted");}
+function saveSettings(e){e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.defaultDelivery=Number(d.defaultDelivery);storeSettings=d;save();toast("Settings saved");}
+function init(){visits++;localStorage.setItem("of_visits",visits);renderFilters();renderProducts();updateCartCount();document.getElementById("year").textContent=new Date().getFullYear();iconRefresh();}
+init();
+</script>
+</body>
+</html>
