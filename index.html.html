@@ -29,6 +29,50 @@
     .admin-tab.active { background:#eaf0ff; color:#315cf5; }
     .hide-scroll::-webkit-scrollbar { display:none; }
     @media (max-width:640px) { .hero-title { font-size:2.65rem; line-height:1.08; } }
+
+    /* Responsive layout refinements: phone, tablet and laptop */
+    html { scroll-behavior:smooth; }
+    body { min-width:320px; overflow-x:hidden; }
+    img, video, canvas, svg { max-width:100%; }
+    button, a, input, select, textarea { -webkit-tap-highlight-color:transparent; }
+    .field { min-width:0; }
+    #productGrid { align-items:stretch; }
+    #productGrid > article { min-width:0; }
+    @media (min-width:1280px) {
+      .hero-bg > div { padding-top:5.5rem; padding-bottom:5.5rem; }
+      #shop, #why > div, footer > div, .hero-bg > div { max-width:1180px; }
+      #productGrid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.35rem; }
+    }
+    @media (min-width:768px) and (max-width:1279px) {
+      .hero-bg > div { gap:2rem; padding-top:4rem; padding-bottom:4rem; }
+      .hero-title { font-size:clamp(3rem,5vw,4.4rem); line-height:1.06; }
+      #productGrid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    }
+    @media (max-width:767px) {
+      header > div:first-child { gap:.5rem; }
+      .hero-bg > div { grid-template-columns:minmax(0,1fr); padding-top:3rem; padding-bottom:3rem; gap:2rem; }
+      .hero-title { font-size:clamp(2.45rem,10vw,3.25rem); line-height:1.06; }
+      .hero-bg > div > div:last-child { min-height:260px; }
+      .hero-bg > div > div:last-child > div.relative { max-width:min(100%,360px); border-radius:1.8rem; }
+      #productGrid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
+      #productGrid .product-card { border-radius:1rem; }
+      #productGrid .product-card .product-image, #productGrid .product-card img { max-width:100%; }
+      #why > div { grid-template-columns:minmax(0,1fr); gap:2rem; }
+      #adminModal > div { border-radius:1rem; }
+      #adminContent { min-width:0; padding:.85rem; }
+    }
+    @media (max-width:420px) {
+      .pill { padding:7px 12px; font-size:12px; }
+      #productGrid { gap:.6rem; }
+      #productGrid article { font-size:.92rem; }
+      .hero-bg > div > div:first-child > div.mt-12 { gap:1.2rem; }
+      .hero-bg > div > div:first-child > div.mt-12 > div { min-width:0; }
+      #cartModal, #checkoutModal { padding:.5rem; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      *, *::before, *::after { transition-duration:.01ms !important; animation-duration:.01ms !important; }
+    }
   </style>
 </head>
 <body>
